@@ -75,15 +75,29 @@ class PelangganController extends Controller
             ->with('success', 'Data pelanggan berhasil diupdate!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        $pelanggan = Pelanggan::findOrFail($id);
-        $pelanggan->delete();
+        try {
+            $pelanggan = Pelanggan::findOrFail($id);
+            
+            // Cek apakah pelanggan sudah pernah melakukan transaksi
+            if ($pelanggan->transaksi()->exists()) {
+                return redirect()->route('pelanggan.index')
+                    ->with('error', 'Pelanggan tidak dapat dihapus karena sudah memiliki riwayat transaksi!');
+            }
+            
+            $pelanggan->delete();
 
-        return redirect()->route('pelanggan.index')
-            ->with('success', 'Data pelanggan berhasil dihapus!');
+            return redirect()->route('pelanggan.index')
+                ->with('success', 'Data pelanggan berhasil dihapus!');
+                
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Handle foreign key constraint error
+            return redirect()->route('pelanggan.index')
+                ->with('error', 'Pelanggan tidak dapat dihapus karena sudah memiliki riwayat transaksi!');
+        } catch (\Exception $e) {
+            return redirect()->route('pelanggan.index')
+                ->with('error', 'Terjadi kesalahan saat menghapus pelanggan!');
+        }
     }
 }

@@ -11,7 +11,7 @@
 
 <!-- Filter Card -->
 <div class="card mb-3">
-    <div class="card-header bg-primary text-white">
+    <div class="card-header">
         <h5 class="mb-0"><i class="bi bi-funnel"></i> Filter Laporan</h5>
     </div>
     <div class="card-body">
@@ -139,10 +139,21 @@
                         </td>
                         <td><strong class="text-success">Rp {{ number_format($t->total_harga, 0, ',', '.') }}</strong></td>
                         <td class="text-center">
-                            <a href="{{ route('transaksi.struk', $t->id_transaksi) }}" 
-                               class="btn btn-sm btn-success" target="_blank" title="Cetak Struk">
-                                <i class="bi bi-printer"></i>
-                            </a>
+                            <div class="btn-group btn-group-sm" role="group">
+                                <a href="{{ route('transaksi.struk', $t->id_transaksi) }}" 
+                                   class="btn btn-success" target="_blank" title="Cetak Struk">
+                                    <i class="bi bi-printer"></i>
+                                </a>
+                                <form action="{{ route('transaksi.destroy', $t->id_transaksi) }}" 
+                                      method="POST" class="d-inline" 
+                                      onsubmit="return confirm('Yakin ingin menghapus transaksi ini? Stok barang akan dikembalikan.')">
+                                    @csrf
+                                    @method('DELETE')
+                                    <button type="submit" class="btn btn-danger" title="Hapus Transaksi">
+                                        <i class="bi bi-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
                         </td>
                     </tr>
                     @empty

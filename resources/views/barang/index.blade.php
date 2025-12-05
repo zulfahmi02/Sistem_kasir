@@ -5,7 +5,7 @@
 @section('content')
 <div class="row mb-3">
     <div class="col-md-6">
-        <h2><i class="bi bi-box"></i> Data Barang</h2>
+        <h2><i class="bi bi-box-seam"></i> Data Barang</h2>
     </div>
     <div class="col-md-6 text-end">
         <a href="{{ route('barang.create') }}" class="btn btn-primary">
@@ -18,7 +18,7 @@
     <div class="card-body">
         <div class="table-responsive">
             <table class="table table-hover">
-                <thead class="table-light">
+                <thead>
                     <tr>
                         <th width="50">No</th>
                         <th>Nama Barang</th>

@@ -37,11 +37,20 @@ Route::middleware('auth')->group(function () {
         Route::resource('barang', BarangController::class);
     });
 
-    // Routes untuk Kasir only (Transaksi)
+    // Routes untuk Kasir only (Transaksi Create & Store)
     Route::middleware('role:kasir')->group(function () {
         Route::get('transaksi', [TransaksiController::class, 'index'])->name('transaksi.index');
         Route::get('transaksi/create', [TransaksiController::class, 'create'])->name('transaksi.create');
         Route::post('transaksi', [TransaksiController::class, 'store'])->name('transaksi.store');
+    });
+    
+    // Routes untuk Admin & Kasir (View & Delete Transaksi)
+    Route::middleware('role:admin,kasir')->group(function () {
         Route::get('transaksi/{id}/struk', [TransaksiController::class, 'struk'])->name('transaksi.struk');
+    });
+    
+    // Routes untuk Admin only (Delete Transaksi)
+    Route::middleware('role:admin')->group(function () {
+        Route::delete('transaksi/{id}', [TransaksiController::class, 'destroy'])->name('transaksi.destroy');
     });
 });

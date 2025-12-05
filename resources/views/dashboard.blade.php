@@ -4,9 +4,9 @@
 
 @push('styles')
 <style>
-    /* Clean Welcome Section */
+    /* Welcome Section */
     .welcome-section {
-        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
         border-radius: 12px;
         padding: 2rem;
         margin-bottom: 2rem;
@@ -15,34 +15,34 @@
     
     .welcome-title {
         font-size: 1.75rem;
-        font-weight: 600;
+        font-weight: 700;
         margin-bottom: 0.5rem;
     }
     
     .welcome-subtitle {
         font-size: 1rem;
-        opacity: 0.9;
+        opacity: 0.95;
     }
     
-    /* Simple Stat Cards */
+    /* Stat Cards */
     .stat-card {
         background: white;
         border-radius: 12px;
         padding: 1.5rem;
         height: 100%;
         transition: transform 0.2s, box-shadow 0.2s;
-        border: 1px solid #e0e0e0;
+        border: 1px solid var(--gray-200);
     }
     
     .stat-card:hover {
         transform: translateY(-4px);
-        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
     }
     
     .stat-icon {
-        width: 48px;
-        height: 48px;
-        border-radius: 10px;
+        width: 52px;
+        height: 52px;
+        border-radius: 12px;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -54,12 +54,12 @@
         font-size: 2rem;
         font-weight: 700;
         margin-bottom: 0.25rem;
-        color: #2d3748;
+        color: var(--gray-900);
     }
     
     .stat-label {
         font-size: 0.875rem;
-        color: #718096;
+        color: var(--gray-600);
         font-weight: 500;
     }
     
@@ -69,13 +69,13 @@
         border-radius: 12px;
         padding: 1.5rem;
         margin-bottom: 2rem;
-        border: 1px solid #e0e0e0;
+        border: 1px solid var(--gray-200);
     }
     
     .section-title {
         font-size: 1.125rem;
         font-weight: 600;
-        color: #2d3748;
+        color: var(--gray-900);
         margin-bottom: 1rem;
     }
     
@@ -89,27 +89,27 @@
         font-size: 0.875rem;
         text-decoration: none;
         transition: all 0.2s;
-        border: 1px solid #e0e0e0;
+        border: 1px solid var(--gray-200);
         background: white;
-        color: #4a5568;
+        color: var(--gray-700);
     }
     
     .action-btn:hover {
-        background: #f7fafc;
-        border-color: #cbd5e0;
+        background: var(--gray-50);
+        border-color: var(--gray-300);
         transform: translateY(-2px);
-        color: #2d3748;
+        color: var(--gray-900);
     }
     
     .action-btn-primary {
-        background: #667eea;
+        background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
         color: white;
-        border-color: #667eea;
+        border-color: transparent;
     }
     
     .action-btn-primary:hover {
-        background: #5568d3;
-        border-color: #5568d3;
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
         color: white;
     }
     
@@ -118,13 +118,13 @@
         background: white;
         border-radius: 12px;
         overflow: hidden;
-        border: 1px solid #e0e0e0;
+        border: 1px solid var(--gray-200);
     }
     
     .card-header {
-        background: #f7fafc;
+        background: var(--gray-50);
         padding: 1.25rem 1.5rem;
-        border-bottom: 1px solid #e0e0e0;
+        border-bottom: 1px solid var(--gray-200);
     }
     
     .simple-table {
@@ -133,28 +133,30 @@
     }
     
     .simple-table thead th {
-        background: #f7fafc;
-        color: #4a5568;
-        font-size: 0.875rem;
+        background: var(--gray-50);
+        color: var(--gray-700);
+        font-size: 0.85rem;
         font-weight: 600;
         padding: 1rem 1.5rem;
-        border-bottom: 2px solid #e0e0e0;
+        border-bottom: 2px solid var(--gray-200);
         text-align: left;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
     }
     
     .simple-table tbody tr {
-        border-bottom: 1px solid #f0f0f0;
+        border-bottom: 1px solid var(--gray-200);
         transition: background 0.2s;
     }
     
     .simple-table tbody tr:hover {
-        background: #f9fafb;
+        background: var(--gray-50);
     }
     
     .simple-table tbody td {
         padding: 1rem 1.5rem;
         vertical-align: middle;
-        color: #2d3748;
+        color: var(--gray-800);
         font-size: 0.875rem;
     }
     
@@ -167,13 +169,13 @@
     }
     
     .badge-success {
-        background: #d4edda;
-        color: #155724;
+        background: #d1fae5;
+        color: #065f46;
     }
     
     .badge-info {
-        background: #d1ecf1;
-        color: #0c5460;
+        background: #dbeafe;
+        color: #1e40af;
     }
     
     .badge-purple {
@@ -188,33 +190,32 @@
     
     .empty-icon {
         font-size: 3rem;
-        color: #cbd5e0;
+        color: var(--gray-300);
         margin-bottom: 1rem;
     }
     
     .empty-title {
-        color: #718096;
+        color: var(--gray-600);
         font-size: 1.125rem;
         font-weight: 500;
         margin-bottom: 0.5rem;
     }
     
     .empty-text {
-        color: #a0aec0;
+        color: var(--gray-500);
         font-size: 0.875rem;
     }
     
-    /* Footer Info */
     .footer-info {
         text-align: center;
         margin-top: 2rem;
         padding: 1rem;
-        color: #718096;
+        color: var(--gray-600);
         font-size: 0.875rem;
     }
     
     .status-online {
-        color: #48bb78;
+        color: var(--success-color);
         font-weight: 500;
     }
 </style>
@@ -246,7 +247,7 @@
 <div class="row g-3 mb-4">
     <div class="col-md-3 col-sm-6">
         <div class="stat-card">
-            <div class="stat-icon" style="background: #e0e7ff; color: #667eea;">
+            <div class="stat-icon" style="background: #e0e7ff; color: var(--primary-color);">
                 <i class="bi bi-box-seam"></i>
             </div>
             <div class="stat-value">{{ $totalBarang }}</div>
@@ -266,7 +267,7 @@
 
     <div class="col-md-3 col-sm-6">
         <div class="stat-card">
-            <div class="stat-icon" style="background: #dbeafe; color: #3b82f6;">
+            <div class="stat-icon" style="background: #dbeafe; color: var(--info-color);">
                 <i class="bi bi-receipt"></i>
             </div>
             <div class="stat-value">{{ $totalTransaksi }}</div>
@@ -277,7 +278,7 @@
     @if(auth()->user()->role === 'admin')
     <div class="col-md-3 col-sm-6">
         <div class="stat-card">
-            <div class="stat-icon" style="background: #d1fae5; color: #10b981;">
+            <div class="stat-icon" style="background: #d1fae5; color: var(--success-color);">
                 <i class="bi bi-person-badge"></i>
             </div>
             <div class="stat-value">{{ $totalUser }}</div>
@@ -358,13 +359,13 @@
                     @foreach($recentTransaksi as $t)
                     <tr>
                         <td>
-                            <strong style="color: #667eea;">
+                            <strong style="color: var(--primary-color);">
                                 #{{ str_pad($t->id_transaksi, 4, '0', STR_PAD_LEFT) }}
                             </strong>
                         </td>
                         <td>
                             <div>{{ $t->tanggal_transaksi->format('d/m/Y') }}</div>
-                            <small style="color: #718096;">{{ $t->tanggal_transaksi->format('H:i') }}</small>
+                            <small style="color: var(--gray-500);">{{ $t->tanggal_transaksi->format('H:i') }}</small>
                         </td>
                         <td>{{ $t->pelanggan->nama_pelanggan }}</td>
                         <td>
@@ -373,7 +374,7 @@
                             </span>
                         </td>
                         <td>
-                            <strong style="color: #2d3748;">
+                            <strong style="color: var(--gray-900);">
                                 Rp {{ number_format($t->total_harga, 0, ',', '.') }}
                             </strong>
                         </td>

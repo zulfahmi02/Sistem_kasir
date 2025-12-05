@@ -77,22 +77,29 @@ class BarangController extends Controller
             ->with('success', 'Data barang berhasil diupdate!');
     }
 
-    /**
-     * Remove the specified resource from storage.
-     */
     public function destroy(string $id)
     {
-        $barang = Barang::findOrFail($id);
-        
-        // Cek apakah barang sudah pernah digunakan dalam transaksi
-        if ($barang->detailTransaksi()->count() > 0) {
+        try {
+            $barang = Barang::findOrFail($id);
+            
+            // Cek apakah barang sudah pernah digunakan dalam transaksi
+            if ($barang->detailTransaksi()->exists()) {
+                return redirect()->route('barang.index')
+                    ->with('error', 'Barang tidak dapat dihapus karena sudah ada dalam transaksi!');
+            }
+            
+            $barang->delete();
+
+            return redirect()->route('barang.index')
+                ->with('success', 'Data barang berhasil dihapus!');
+                
+        } catch (\Illuminate\Database\QueryException $e) {
+            // Handle foreign key constraint error
             return redirect()->route('barang.index')
                 ->with('error', 'Barang tidak dapat dihapus karena sudah ada dalam transaksi!');
+        } catch (\Exception $e) {
+            return redirect()->route('barang.index')
+                ->with('error', 'Terjadi kesalahan saat menghapus barang!');
         }
-        
-        $barang->delete();
-
-        return redirect()->route('barang.index')
-            ->with('success', 'Data barang berhasil dihapus!');
     }
 }

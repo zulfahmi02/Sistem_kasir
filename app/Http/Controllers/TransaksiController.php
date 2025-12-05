@@ -119,4 +119,40 @@ class TransaksiController extends Controller
             
         return view('transaksi.struk', compact('transaksi'));
     }
+
+    /**
+     * Remove the specified transaction from storage.
+     */
+    public function destroy(string $id)
+    {
+        DB::beginTransaction();
+        
+        try {
+            $transaksi = Transaksi::with('detailTransaksi.barang')->findOrFail($id);
+            
+            // Kembalikan stok barang untuk setiap detail transaksi
+            foreach ($transaksi->detailTransaksi as $detail) {
+                if ($detail->barang) {
+                    $detail->barang->stok += $detail->jumlah;
+                    $detail->barang->save();
+                }
+            }
+            
+            // Hapus detail transaksi
+            $transaksi->detailTransaksi()->delete();
+            
+            // Hapus transaksi
+            $transaksi->delete();
+            
+            DB::commit();
+            
+            return redirect()->back()
+                ->with('success', 'Transaksi berhasil dihapus dan stok barang telah dikembalikan!');
+                
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return redirect()->back()
+                ->with('error', 'Gagal menghapus transaksi: ' . $e->getMessage());
+        }
+    }
 }

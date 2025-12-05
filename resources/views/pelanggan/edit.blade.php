@@ -19,7 +19,7 @@
 <div class="row">
     <div class="col-md-8">
         <div class="card">
-            <div class="card-header bg-warning">
+            <div class="card-header">
                 <h5 class="mb-0">Form Edit Pelanggan</h5>
             </div>
             <div class="card-body">
@@ -49,7 +49,7 @@
                         <button type="submit" class="btn btn-warning">
                             <i class="bi bi-save"></i> Update
                         </button>
-                        <a href="{{ route('pelanggan.index') }}" class="btn btn-secondary">
+                        <a href="{{ route('pelanggan.index') }}" class="btn btn-outline-primary">
                             <i class="bi bi-arrow-left"></i> Kembali
                         </a>
                     </div>
